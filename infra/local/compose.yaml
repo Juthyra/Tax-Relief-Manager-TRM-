@@ -1,0 +1,57 @@
+# infra/local/compose.yaml - local development, test data only (ADR-003)
+# Run from this folder:  docker compose up -d
+name: trm
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: trm-app:local
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ../../src:/var/www/html
+      - vendor:/var/www/html/vendor
+    env_file:
+      - ../../src/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@file_get_contents(\"http://127.0.0.1:8000/up\") === false ? 1 : 0);'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 1g
+    cpus: 1.0
+
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: trm
+      POSTGRES_USER: trm
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-trm_local_test_only}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trm -d trm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    cpus: 1.0
+
+volumes:
+  vendor:
+  pgdata:
