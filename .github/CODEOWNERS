@@ -4,8 +4,9 @@
 # When a developer joins, the owner adds their GitHub username to each line,
 # for example:  *  @Juthyra @their-username
 # GitHub never asks the author of a pull request to review it.
-*                 @Juthyra
-/docs/prd/        @Juthyra
-/docs/decisions/  @Juthyra
-/docs/registers/  @Juthyra
-/AGENTS.md        @Juthyra
+# Reviewers: @Juthyra (owner) and @FahmiSaha (added 2026-12-01, CHG-073).
+*                 @Juthyra @FahmiSaha
+/docs/prd/        @Juthyra @FahmiSaha
+/docs/decisions/  @Juthyra @FahmiSaha
+/docs/registers/  @Juthyra @FahmiSaha
+/AGENTS.md        @Juthyra @FahmiSaha
