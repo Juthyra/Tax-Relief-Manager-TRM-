@@ -70,8 +70,8 @@
     },
     {
       "item": "Stack started and tests run on the owner's machine",
-      "done": false,
-      "note": "The pull requests say it works; nobody has run it on this laptop yet"
+      "done": true,
+      "note": "Run on 08/12/2026 on the owner's laptop: both containers healthy; php artisan test 18 passed on PostgreSQL 18 (trm_test); migrate:fresh, rollback and migrate ran"
     },
     {
       "item": "Working copy moved into WSL",
@@ -103,13 +103,18 @@
     "F0": {
       "name": "User profile and tax-year history",
       "short": "Profile",
-      "status": "blocked",
+      "status": "doing",
       "depends_on": [
         "F5"
       ],
-      "note": "Needs the identity of F5 and the offline decision first",
+      "note": "Data layer merged (pull request #29): profile, dependant and household link tables, id checks, version saving. No SRS is fully built yet; questions, gate and screens are next. History, lock and admin need the F1 tables and the F5 identity",
       "done_srs": [],
-      "tests_passing": []
+      "tests_passing": [
+        "TC-F0-29",
+        "TC-F0-30",
+        "TC-F0-31",
+        "TC-F0-33"
+      ]
     },
     "F1": {
       "name": "Tax calculator",
@@ -168,39 +173,52 @@
     }
   },
   "current": {
-    "title": "Progress report rule and dashboard",
-    "branch": "docs/CHG-074-progress-report-rule",
-    "ref": "this pull request (CHG-074)",
+    "title": "F0 data layer recorded on the dashboard",
+    "branch": "docs/CHG-075-f0-data-layer-progress",
+    "ref": "this pull request (CHG-075)",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "RULE-62 and AGENTS.md section 7: every pull request ends with a progress report in one fixed layout, for people and agents alike",
-      "docs/progress/progress.json (the data), PRG-001 (Markdown dashboard) and progress.html (page), both built by docs/tools/progress.py",
-      "New document type PRG in AGENTS.md section 6 and in check_standard.py; a section in the pull request template"
+      "Recorded the F0 data layer of pull request #29 (SRS-F0-08, SRS-F0-17 and SRS-F0-19 in part): tables for profile, dependant and household link, id checks, version saving",
+      "Four F0 test cases now count as passing: TC-F0-29, TC-F0-30, TC-F0-31 and TC-F0-33",
+      "F0 changed from blocked to doing; no SRS is listed as done, because SRS-F0-08, 17 and 19 are only partly built",
+      "Infrastructure: the stack was started and the tests were run on the owner's machine"
     ],
     "verified": [
-      "python3 docs/tools/progress.py writes both files, and --check passes after a rebuild",
-      "The Mermaid diagram renders (mermaid-cli 12.0.0 with Edge) and the HTML page was opened in a browser and checked by eye",
-      "build, acronym check and standard check pass (run with forward slash paths on Windows)"
+      "docker compose ps: trm-app-1 and trm-db-1 healthy",
+      "php artisan test on main after the merge of #29: 18 passed (68 assertions) on PostgreSQL 18 in trm_test",
+      "migrate:fresh, migrate:rollback and migrate ran without error on the development database (before #29 was opened)"
     ],
     "not_verified": [
-      "How GitHub itself draws the diagram: it is checked in the pull request preview",
-      "The check in the docs-check workflow is not added (the owner deferred it)",
-      "No feature code exists yet, so no SRS or test case counts as done"
+      "SRS-F0-08 point 4 (save in under 100 ms, EV-03) and the device side of SRS-F0-17 (outbox, Not synced chip) are not built",
+      "TC-F0-32 waits for SRS-F0-15; the other 28 F0 test cases are not written",
+      "How GitHub draws the updated dashboard is checked in the pull request preview"
     ],
     "next": [
-      "Run the stack and the tests on the owner's machine (docker compose up, artisan test)",
-      "Move the working copy into WSL",
+      "Owner: decide the offline approach (OI-F1-05) and whether F5 or the F0 questions and gate come first",
+      "Owner: confirm the UUID v5 namespace in the namespace constant of ProfileIds (SRS-F0-17 names none)",
+      "Build the F0 questions, validation, completeness and gate (SRS-F0-02, 03, 06) on feature/SRS-F0-02-questions-and-gate, or F5 first if the owner prefers",
       "Add the front end to the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
-      "Build F5 basic account, starting with SRS-F5-01 sign-up by invitation, on a feature branch against main",
-      "Decide the offline approach (OI-F1-05) before the F0 data layer"
+      "Docs pull request: ADR-003 records the own compose file; ERD-F0 finding 12 closed if the owner confirms it"
     ],
     "blockers": [
-      "Auth: start from the Laravel Vue starter kit and replace its auth to fit F5, or write our own (owner decision)",
-      "OI-F1-05 offline approach (owner decision)",
-      "PRD pending item 29 and the CI check for this dashboard are still waiting"
+      "Owner: offline approach (OI-F1-05) and the order of work (F5 first, or the F0 gate first)",
+      "Owner: the UUID v5 namespace, and the auth approach (Laravel Vue starter kit or our own)",
+      "F0 filed lock, history and admin support need the F1 tables (user_tax_years, tax_estimates) and the F5 identity"
     ]
   },
   "history": [
+    {
+      "date": "2026-12-08",
+      "ref": "this pull request (CHG-075)",
+      "by": "Claude (AI agent) for the owner",
+      "what": "F0 data layer and four passing F0 tests recorded; stack run on the owner's machine"
+    },
+    {
+      "date": "2026-12-08",
+      "ref": "#29",
+      "by": "owner merged",
+      "what": "F0 data layer reached main: users with uuid key and SYSTEM row, profile, dependant and household link tables, id checks, version saving, 14 tests"
+    },
     {
       "date": "2026-12-08",
       "ref": "this pull request (CHG-074)",
