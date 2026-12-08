@@ -6,16 +6,21 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+// role and status are never mass-assigned: F5 sets them.
+#[Fillable(['name', 'email', 'password', 'language'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, HasUuids, Notifiable;
+
+    /** The reserved SYSTEM user (ERD-F0 rule 13): acts for copies, seeds and sync jobs. */
+    public const SYSTEM_ID = '00000000-0000-7000-8000-000000000001';
 
     /**
      * Get the attributes that should be cast.
