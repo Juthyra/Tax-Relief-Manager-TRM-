@@ -1,0 +1,241 @@
+{
+  "updated": "2026-12-08",
+  "documents": [
+    {
+      "item": "PRD revision 54 (the master)",
+      "done": true,
+      "note": "Row ids, TaxEstimateDependant and the SYSTEM row synced on 26/11/2026; pending item 29 (browser-only engine) still waits"
+    },
+    {
+      "item": "ADR-001 to ADR-004 approved",
+      "done": true,
+      "note": "ADR-001 is at 1.1 (stable versions); ADR-003 still says Sail or an own compose file, but the code uses an own compose file"
+    },
+    {
+      "item": "URS and SRS F0 to F5 approved as version 1.0",
+      "done": false,
+      "note": "All six are still Draft (for owner review) at 0.13 and 0.14; the specification decisions were approved one by one"
+    },
+    {
+      "item": "Design DES-000 and DES-F0",
+      "done": true,
+      "note": "Approved on 23/11/2026; the screens of F1 to F5 are not designed, by the owner's decision"
+    },
+    {
+      "item": "Design of F1 to F5",
+      "done": false,
+      "note": "Not started"
+    },
+    {
+      "item": "ERD-F0 (F0 data diagram)",
+      "done": true,
+      "note": "Version 1.1, approved on 26/11/2026"
+    },
+    {
+      "item": "ERD for F1 to F5",
+      "done": false,
+      "note": "Made when each feature starts, by the owner's decision"
+    },
+    {
+      "item": "Docker setup guide GDE-001",
+      "done": true,
+      "note": "The Windows steps were run on 01/12/2026; a note for Windows Home is still open (F-096)"
+    },
+    {
+      "item": "ADR-005 hosting and ADR-006 email",
+      "done": false,
+      "note": "Held by the owner; not needed for local development"
+    },
+    {
+      "item": "Progress report rule and dashboard (RULE-62)",
+      "done": true,
+      "note": "This pull request; the check in the workflow is left for later"
+    }
+  ],
+  "infrastructure": [
+    {
+      "item": "Docker backend: Laravel 13.44.1, PHP 8.5.13, PostgreSQL 18.7",
+      "done": true,
+      "note": "Pull request 26: non-root, pinned tags, healthchecks, limits, database not published"
+    },
+    {
+      "item": "Tests run on PostgreSQL in trm_test",
+      "done": true,
+      "note": "Pull request 28 (pull request 27 had merged into the wrong branch)"
+    },
+    {
+      "item": "WSL 2, Ubuntu and Docker Desktop on the owner's machine",
+      "done": true,
+      "note": "Checked on 01/12/2026: Docker 29.9.3, Compose 5.7.1, hello-world passes from Windows and Ubuntu"
+    },
+    {
+      "item": "Stack started and tests run on the owner's machine",
+      "done": false,
+      "note": "The pull requests say it works; nobody has run it on this laptop yet"
+    },
+    {
+      "item": "Working copy moved into WSL",
+      "done": false,
+      "note": "GDE-001 says to keep the project in the Linux side for speed"
+    },
+    {
+      "item": "Front end: Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9",
+      "done": false,
+      "note": "Not in the compose file yet"
+    },
+    {
+      "item": "Mailpit (mail catcher)",
+      "done": false,
+      "note": "Not in the compose file yet"
+    },
+    {
+      "item": "ADR-003 records that Sail was not used",
+      "done": false,
+      "note": "Needs a docs pull request"
+    },
+    {
+      "item": "Offline approach decided (OI-F1-05)",
+      "done": false,
+      "note": "A decision for the owner; needed before the F0 and F1 data layer"
+    }
+  ],
+  "features": {
+    "F0": {
+      "name": "User profile and tax-year history",
+      "short": "Profile",
+      "status": "blocked",
+      "depends_on": [
+        "F5"
+      ],
+      "note": "Needs the identity of F5 and the offline decision first",
+      "done_srs": [],
+      "tests_passing": []
+    },
+    "F1": {
+      "name": "Tax calculator",
+      "short": "Calculator",
+      "status": "blocked",
+      "depends_on": [
+        "F0"
+      ],
+      "note": "Needs the profile gate of F0",
+      "done_srs": [],
+      "tests_passing": []
+    },
+    "F2": {
+      "name": "Relief categories",
+      "short": "Reliefs",
+      "status": "blocked",
+      "depends_on": [
+        "F0"
+      ],
+      "note": "Needs the profile gate of F0",
+      "done_srs": [],
+      "tests_passing": []
+    },
+    "F3": {
+      "name": "Spending records",
+      "short": "Spending",
+      "status": "blocked",
+      "depends_on": [
+        "F0",
+        "F2"
+      ],
+      "note": "Needs F0 and the rules of F2",
+      "done_srs": [],
+      "tests_passing": []
+    },
+    "F4": {
+      "name": "Dashboard",
+      "short": "Dashboard",
+      "status": "blocked",
+      "depends_on": [
+        "F1",
+        "F3"
+      ],
+      "note": "Needs the calculator and the spending records",
+      "done_srs": [],
+      "tests_passing": []
+    },
+    "F5": {
+      "name": "Account and security (basic account)",
+      "short": "Account",
+      "status": "next",
+      "depends_on": [],
+      "note": "Starts first: invitation sign-up, password, sign-in, session, consent, the SYSTEM user",
+      "done_srs": [],
+      "tests_passing": []
+    }
+  },
+  "current": {
+    "title": "Progress report rule and dashboard",
+    "branch": "docs/CHG-074-progress-report-rule",
+    "ref": "this pull request (CHG-074)",
+    "by": "Claude (AI agent, through Hermes) for the owner",
+    "done": [
+      "RULE-62 and AGENTS.md section 7: every pull request ends with a progress report in one fixed layout, for people and agents alike",
+      "docs/progress/progress.json (the data), PRG-001 (Markdown dashboard) and progress.html (page), both built by docs/tools/progress.py",
+      "New document type PRG in AGENTS.md section 6 and in check_standard.py; a section in the pull request template"
+    ],
+    "verified": [
+      "python3 docs/tools/progress.py writes both files, and --check passes after a rebuild",
+      "The Mermaid diagram renders (mermaid-cli 12.0.0 with Edge) and the HTML page was opened in a browser and checked by eye",
+      "build, acronym check and standard check pass (run with forward slash paths on Windows)"
+    ],
+    "not_verified": [
+      "How GitHub itself draws the diagram: it is checked in the pull request preview",
+      "The check in the docs-check workflow is not added (the owner deferred it)",
+      "No feature code exists yet, so no SRS or test case counts as done"
+    ],
+    "next": [
+      "Run the stack and the tests on the owner's machine (docker compose up, artisan test)",
+      "Move the working copy into WSL",
+      "Add the front end to the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
+      "Build F5 basic account, starting with SRS-F5-01 sign-up by invitation, on a feature branch against main",
+      "Decide the offline approach (OI-F1-05) before the F0 data layer"
+    ],
+    "blockers": [
+      "Auth: start from the Laravel Vue starter kit and replace its auth to fit F5, or write our own (owner decision)",
+      "OI-F1-05 offline approach (owner decision)",
+      "PRD pending item 29 and the CI check for this dashboard are still waiting"
+    ]
+  },
+  "history": [
+    {
+      "date": "2026-12-08",
+      "ref": "this pull request (CHG-074)",
+      "by": "Claude (AI agent) for the owner",
+      "what": "Progress report rule and dashboard (RULE-62, PRG-001)"
+    },
+    {
+      "date": "2026-12-08",
+      "ref": "#28",
+      "by": "owner merged",
+      "what": "Tests on PostgreSQL in trm_test reached main (repeat of #27)"
+    },
+    {
+      "date": "2026-12-05",
+      "ref": "#26, #27",
+      "by": "FahmiSaha approved and merged",
+      "what": "Docker backend stack; #27 merged into the #26 branch, so its change missed main"
+    },
+    {
+      "date": "2026-12-01",
+      "ref": "#25",
+      "by": "owner merged",
+      "what": "FahmiSaha added to CODEOWNERS (CHG-073)"
+    },
+    {
+      "date": "2026-12-01",
+      "ref": "#23, #24",
+      "by": "FahmiSaha approved and merged",
+      "what": "ERD-F0 1.1, F0 0.13, F5 0.13, PRD revision 54 (CHG-070 to CHG-072)"
+    },
+    {
+      "date": "2026-11-26",
+      "ref": "#20, #22",
+      "by": "FahmiSaha approved #20; owner merged #22",
+      "what": "Row ids for versioned rows, saved calculations keep their dependants, ADR-001 1.1 (CHG-068, CHG-069)"
+    }
+  ]
+}

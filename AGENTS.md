@@ -69,7 +69,7 @@ A stage is where the work happens. It is not a phase: "phase" means only a phase
 
 ## 6. Document standard (from 23/11/2026)
 
-Every document follows the same names and the same header, so each one can be found and tracked during development. Full rules: RULE-53 to RULE-61 in `docs/registers/REG_04_Prompt_Rules.md`.
+Every document follows the same names and the same header, so each one can be found and tracked during development. Full rules: RULE-53 to RULE-62 in `docs/registers/REG_04_Prompt_Rules.md`.
 
 1. **The PRD is the master.** Feature IDs and names (F1 to F4 follow PRD sections 3.1 to 3.4), requirement IDs (FR, BR, NFR), releases (R1 to R4) and phases come from the PRD (`PRD-TRM`). When another document disagrees with the PRD, the PRD wins: change the other document, or, when the PRD looks wrong, write a finding and a Pending PRD sync item and wait for the owner.
 2. **File names:** `<type>_<ID>_<Short_Name>.md`, with underscores and each word of the short name starting with a capital.
@@ -84,6 +84,7 @@ Every document follows the same names and the same header, so each one can be fo
    | `DES` (design) | `000` for the design system, `F0` to `F5` for the screens of a feature | `DES_F0_User_Profile_Screens.md` | DES-F0 |
    | `GDE` (guide) | `001`, `002` ... | `GDE_001_Docker_Setup.md` | GDE-001 |
    | `ERD` (data diagram) | `F0` to `F5`, one per feature | `ERD_F0_User_Profile.md` | ERD-F0 |
+   | `PRG` (progress dashboard) | `001` (one dashboard) | `PRG_001_Progress_Dashboard.md` | PRG-001 |
 
    Kept as they are, because tools need these names: `README.md`, `AGENTS.md`, `CLAUDE.md`, `.github/`, and the build inputs `docs/tools/source/f0.md` to `f5.md` (built into `URS_SRS_F0` to `F5`).
 
@@ -109,3 +110,18 @@ Every document follows the same names and the same header, so each one can be fo
 6. **Waiting items are marked.** Anything not approved by the owner says "Proposed". A PRD change that waits for approval stays in Pending PRD sync (REG-02) with the status "Waiting for owner approval", and the PRD lists it in section 9.4. Approved items record the date.
 7. **Check:** `python3 docs/tools/check_standard.py` checks file names, titles and header rows. It runs in the `docs-check` workflow with the build.
 8. **Renamed on 23/11/2026** (old name, new name): `PRD_Malaysia_Tax_Relief_System_PWA.md`, `PRD_TRM_Malaysia_Tax_Relief_System.md`; `HISTORY_LOG.md`, `REG_01_History_Log.md`; `URS_SRS_CHANGE_LOG.md`, `REG_02_URS_SRS_Change_Log.md`; `ACRONYMS.md`, `REG_03_Acronyms.md`; `PROMPT_RULES.md`, `REG_04_Prompt_Rules.md`; `ADR-001-language-and-framework.md` (and ADR-000 to ADR-005 the same way), `ADR_001_Language_And_Framework.md`; `R-001-frontend-frameworks.md`, `RES_001_Frontend_Frameworks.md`. Older log entries use the new names.
+
+## 7. Progress report (from 08/12/2026)
+
+Every pull request ends with a progress report, so the next developer, a person or an AI agent, can see what is done and what to do next without asking. Full rule: RULE-62 in `docs/registers/REG_04_Prompt_Rules.md`.
+
+1. **Who and when.** Everyone who opens a pull request, a person or an AI agent, for documents or for code. The report is made before review is asked, and it is shown in the pull request description (the "Progress report" part of the template) and in the message that ends the work.
+2. **Where.** `docs/progress/progress.json` is the only file edited by hand. Run `python3 docs/tools/progress.py`. It writes the dashboard `docs/progress/PRG_001_Progress_Dashboard.md` (GitHub shows it, with bars and a diagram) and the page `docs/progress/progress.html` (open it from a clone; GitHub shows it as source). Commit all three files in the same pull request. Never edit the two generated files by hand.
+3. **What to write in `progress.json`.**
+   - `current`: what was done (with requirement IDs), what was verified (the command and its result), what was not verified, the next steps in order (five at most), and the blockers or decisions needed (and who decides).
+   - `features`: add each SRS ID that is built to `done_srs` and each test case that passes in an automated test to `tests_passing`; set the status (done, doing, next or blocked).
+   - `history`: one new line at the top with the date, the pull request and what it did.
+   - `documents` and `infrastructure`: tick an item only when it is merged.
+4. **Be honest.** Done means built, and merged or in this pull request with its test. Never list a test case that no automated test runs. Say plainly what was not run.
+5. **Same layout every time.** Do not change the fields or their order. If the layout must change, change `docs/tools/progress.py` and this section in a pull request.
+6. **Check.** `python3 docs/tools/progress.py --check` fails when a generated file is out of date or `progress.json` names an ID that the specifications do not define. It is not part of the `docs-check` workflow yet (the owner left it for later, 08/12/2026), so run it before you push.
