@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRM progress dashboard</title><style>
+:root{--navy:#0f2a4a;--ink:#1b2430;--muted:#5b6675;--line:#dbe2ea;--bg:#f5f7fa;--card:#fff;--done:#047857;--doing:#1d4ed8;--next:#b45309;--blocked:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:28px 32px}header h1{margin:0 0 4px;font-size:24px}header p{margin:0;opacity:.85}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}h2{margin:32px 0 12px;font-size:18px;color:var(--navy)}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3{margin:0 0 6px;font-size:15px}.big{font-size:28px;font-weight:700;color:var(--navy)}.sub{color:var(--muted);font-size:13px}
+.bar{height:12px;background:#e6ebf1;border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar>span{display:block;height:100%;background:var(--navy)}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;border:1px solid}
+.b-done{color:var(--done);border-color:var(--done)}.b-doing{color:var(--doing);border-color:var(--doing)}.b-next{color:var(--next);border-color:var(--next)}.b-blocked{color:var(--blocked);border-color:var(--blocked)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.kv{font-size:13px;color:var(--muted);margin-top:8px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:3px 0}table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}th{background:#eef2f7;color:var(--navy)}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.chk{list-style:none;padding-left:0}.chk li::before{content:"\2610  "}.chk li.on::before{content:"\2611  ";color:var(--done)}
+footer{color:var(--muted);font-size:12px;margin-top:30px}
+</style></head><body>
+<header><h1>TRM progress dashboard</h1><p>Tax Relief Manager, PRD phase 1 (R1) &middot; updated 2026-12-08 &middot; generated from progress.json</p></header><main>
+<h2>Where we are</h2><div class='grid g4'>
+<div class="card"><h3>Documents</h3><div class="big">60%</div><div class="bar" role="progressbar" aria-label="Documents" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span style="width:60%"></span></div><div class="sub">6 of 10 items done</div></div>
+<div class="card"><h3>Infrastructure</h3><div class="big">33%</div><div class="bar" role="progressbar" aria-label="Infrastructure" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33"><span style="width:33%"></span></div><div class="sub">3 of 9 items done</div></div>
+<div class="card"><h3>Features</h3><div class="big">0%</div><div class="bar" role="progressbar" aria-label="Features" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">0 of 115 requirements (SRS) built</div></div>
+<div class="card"><h3>Tests</h3><div class="big">0%</div><div class="bar" role="progressbar" aria-label="Tests" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">0 of 156 test cases passing in an automated test</div></div>
+</div><h2>Features</h2><div class='grid g3'>
+<div class="card"><div class="row"><h3>F0 User profile and tax-year history</h3><span class="badge b-blocked">⛔ Blocked</span></div><div class="sub">Requirements 0/19</div><div class="bar" role="progressbar" aria-label="F0 requirements" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">Test cases 0/33</div><div class="bar" role="progressbar" aria-label="F0 test cases" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="kv">Needs first: F5</div><div class="kv">Needs the identity of F5 and the offline decision first</div></div>
+<div class="card"><div class="row"><h3>F1 Tax calculator</h3><span class="badge b-blocked">⛔ Blocked</span></div><div class="sub">Requirements 0/24</div><div class="bar" role="progressbar" aria-label="F1 requirements" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">Test cases 0/24</div><div class="bar" role="progressbar" aria-label="F1 test cases" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="kv">Needs first: F0</div><div class="kv">Needs the profile gate of F0</div></div>
+<div class="card"><div class="row"><h3>F2 Relief categories</h3><span class="badge b-blocked">⛔ Blocked</span></div><div class="sub">Requirements 0/17</div><div class="bar" role="progressbar" aria-label="F2 requirements" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">Test cases 0/27</div><div class="bar" role="progressbar" aria-label="F2 test cases" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="kv">Needs first: F0</div><div class="kv">Needs the profile gate of F0</div></div>
+<div class="card"><div class="row"><h3>F3 Spending records</h3><span class="badge b-blocked">⛔ Blocked</span></div><div class="sub">Requirements 0/18</div><div class="bar" role="progressbar" aria-label="F3 requirements" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">Test cases 0/23</div><div class="bar" role="progressbar" aria-label="F3 test cases" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="kv">Needs first: F0, F2</div><div class="kv">Needs F0 and the rules of F2</div></div>
+<div class="card"><div class="row"><h3>F4 Dashboard</h3><span class="badge b-blocked">⛔ Blocked</span></div><div class="sub">Requirements 0/16</div><div class="bar" role="progressbar" aria-label="F4 requirements" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">Test cases 0/19</div><div class="bar" role="progressbar" aria-label="F4 test cases" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="kv">Needs first: F1, F3</div><div class="kv">Needs the calculator and the spending records</div></div>
+<div class="card"><div class="row"><h3>F5 Account and security (basic account)</h3><span class="badge b-next">⏭️ Next</span></div><div class="sub">Requirements 0/21</div><div class="bar" role="progressbar" aria-label="F5 requirements" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="sub">Test cases 0/30</div><div class="bar" role="progressbar" aria-label="F5 test cases" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div><div class="kv">Needs first: none</div><div class="kv">Starts first: invitation sign-up, password, sign-in, session, consent, the SYSTEM user</div></div>
+</div><h2>This round</h2><div class='card'><h3>Progress report rule and dashboard</h3>
+<div class='sub'>Branch docs/CHG-074-progress-report-rule &middot; this pull request (CHG-074) &middot; by Claude (AI agent, through Hermes) for the owner &middot; 2026-12-08</div>
+<div class='cols'>
+<div><h3>Done</h3><ul><li>RULE-62 and AGENTS.md section 7: every pull request ends with a progress report in one fixed layout, for people and agents alike</li><li>docs/progress/progress.json (the data), PRG-001 (Markdown dashboard) and progress.html (page), both built by docs/tools/progress.py</li><li>New document type PRG in AGENTS.md section 6 and in check_standard.py; a section in the pull request template</li></ul></div>
+<div><h3>Verified</h3><ul><li>python3 docs/tools/progress.py writes both files, and --check passes after a rebuild</li><li>The Mermaid diagram renders (mermaid-cli 12.0.0 with Edge) and the HTML page was opened in a browser and checked by eye</li><li>build, acronym check and standard check pass (run with forward slash paths on Windows)</li></ul><h3>Not verified</h3><ul><li>How GitHub itself draws the diagram: it is checked in the pull request preview</li><li>The check in the docs-check workflow is not added (the owner deferred it)</li><li>No feature code exists yet, so no SRS or test case counts as done</li></ul></div>
+<div><h3>Next steps, in order</h3><ol><li>Run the stack and the tests on the owner&#x27;s machine (docker compose up, artisan test)</li><li>Move the working copy into WSL</li><li>Add the front end to the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)</li><li>Build F5 basic account, starting with SRS-F5-01 sign-up by invitation, on a feature branch against main</li><li>Decide the offline approach (OI-F1-05) before the F0 data layer</li></ol><h3>Blockers and decisions needed</h3><ul><li>Auth: start from the Laravel Vue starter kit and replace its auth to fit F5, or write our own (owner decision)</li><li>OI-F1-05 offline approach (owner decision)</li><li>PRD pending item 29 and the CI check for this dashboard are still waiting</li></ul></div>
+</div></div><h2>Documents and infrastructure</h2><div class='cols'>
+<div class='card'><h3>Documents</h3><ul class='chk'>
+<li class=on><b>PRD revision 54 (the master)</b> <span class='sub'>Row ids, TaxEstimateDependant and the SYSTEM row synced on 26/11/2026; pending item 29 (browser-only engine) still waits</span></li>
+<li class=on><b>ADR-001 to ADR-004 approved</b> <span class='sub'>ADR-001 is at 1.1 (stable versions); ADR-003 still says Sail or an own compose file, but the code uses an own compose file</span></li>
+<li><b>URS and SRS F0 to F5 approved as version 1.0</b> <span class='sub'>All six are still Draft (for owner review) at 0.13 and 0.14; the specification decisions were approved one by one</span></li>
+<li class=on><b>Design DES-000 and DES-F0</b> <span class='sub'>Approved on 23/11/2026; the screens of F1 to F5 are not designed, by the owner&#x27;s decision</span></li>
+<li><b>Design of F1 to F5</b> <span class='sub'>Not started</span></li>
+<li class=on><b>ERD-F0 (F0 data diagram)</b> <span class='sub'>Version 1.1, approved on 26/11/2026</span></li>
+<li><b>ERD for F1 to F5</b> <span class='sub'>Made when each feature starts, by the owner&#x27;s decision</span></li>
+<li class=on><b>Docker setup guide GDE-001</b> <span class='sub'>The Windows steps were run on 01/12/2026; a note for Windows Home is still open (F-096)</span></li>
+<li><b>ADR-005 hosting and ADR-006 email</b> <span class='sub'>Held by the owner; not needed for local development</span></li>
+<li class=on><b>Progress report rule and dashboard (RULE-62)</b> <span class='sub'>This pull request; the check in the workflow is left for later</span></li>
+</ul></div>
+<div class='card'><h3>Infrastructure</h3><ul class='chk'>
+<li class=on><b>Docker backend: Laravel 13.44.1, PHP 8.5.13, PostgreSQL 18.7</b> <span class='sub'>Pull request 26: non-root, pinned tags, healthchecks, limits, database not published</span></li>
+<li class=on><b>Tests run on PostgreSQL in trm_test</b> <span class='sub'>Pull request 28 (pull request 27 had merged into the wrong branch)</span></li>
+<li class=on><b>WSL 2, Ubuntu and Docker Desktop on the owner&#x27;s machine</b> <span class='sub'>Checked on 01/12/2026: Docker 29.9.3, Compose 5.7.1, hello-world passes from Windows and Ubuntu</span></li>
+<li><b>Stack started and tests run on the owner&#x27;s machine</b> <span class='sub'>The pull requests say it works; nobody has run it on this laptop yet</span></li>
+<li><b>Working copy moved into WSL</b> <span class='sub'>GDE-001 says to keep the project in the Linux side for speed</span></li>
+<li><b>Front end: Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9</b> <span class='sub'>Not in the compose file yet</span></li>
+<li><b>Mailpit (mail catcher)</b> <span class='sub'>Not in the compose file yet</span></li>
+<li><b>ADR-003 records that Sail was not used</b> <span class='sub'>Needs a docs pull request</span></li>
+<li><b>Offline approach decided (OI-F1-05)</b> <span class='sub'>A decision for the owner; needed before the F0 and F1 data layer</span></li>
+</ul></div>
+</div><h2>History (newest first)</h2><table><tr><th>Date</th><th>Pull request</th><th>By</th><th>What</th></tr>
+<tr><td>2026-12-08</td><td>this pull request (CHG-074)</td><td>Claude (AI agent) for the owner</td><td>Progress report rule and dashboard (RULE-62, PRG-001)</td></tr>
+<tr><td>2026-12-08</td><td>#28</td><td>owner merged</td><td>Tests on PostgreSQL in trm_test reached main (repeat of #27)</td></tr>
+<tr><td>2026-12-05</td><td>#26, #27</td><td>FahmiSaha approved and merged</td><td>Docker backend stack; #27 merged into the #26 branch, so its change missed main</td></tr>
+<tr><td>2026-12-01</td><td>#25</td><td>owner merged</td><td>FahmiSaha added to CODEOWNERS (CHG-073)</td></tr>
+<tr><td>2026-12-01</td><td>#23, #24</td><td>FahmiSaha approved and merged</td><td>ERD-F0 1.1, F0 0.13, F5 0.13, PRD revision 54 (CHG-070 to CHG-072)</td></tr>
+<tr><td>2026-11-26</td><td>#20, #22</td><td>FahmiSaha approved #20; owner merged #22</td><td>Row ids for versioned rows, saved calculations keep their dependants, ADR-001 1.1 (CHG-068, CHG-069)</td></tr>
+</table><footer>Do not edit this page by hand. Change docs/progress/progress.json and run python3 docs/tools/progress.py (AGENTS.md section 7).</footer></main></body></html>

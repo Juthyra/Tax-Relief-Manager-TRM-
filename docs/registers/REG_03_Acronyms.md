@@ -12,7 +12,7 @@
 | PRD reference | All of PRD-TRM |
 | Source | A scan of every document; checked by docs/tools/check_acronyms.py |
 | Change tracking | [REG_01_History_Log.md](REG_01_History_Log.md) (main log), [REG_02_URS_SRS_Change_Log.md](REG_02_URS_SRS_Change_Log.md) (detail log for the documents) |
-| Last updated | 2026-11-24 (ERD, GDE and short forms of the Docker guide added, CHG-067); 2026-11-23 (DES, SVG, CSS and TT added, CHG-065); 2026-11-23 (LTS and UTC added, CHG-061); 2026-11-23 (RULE, RES, REG prefixes and document IDs, CHG-051); 2026-11-18 (CLI added) |
+| Last updated | 2026-12-08 (PRG added, CHG-074); 2026-11-24 (ERD, GDE and short forms of the Docker guide added, CHG-067); 2026-11-23 (DES, SVG, CSS and TT added, CHG-065); 2026-11-23 (LTS and UTC added, CHG-061); 2026-11-23 (RULE, RES, REG prefixes and document IDs, CHG-051); 2026-11-18 (CLI added) |
 
 This file lists every acronym and abbreviation used in the PRD, the six URS and SRS documents and the two logs. It is the single place to look up what a short form means.
 
@@ -150,6 +150,7 @@ These are not acronyms in the usual sense, but they are the short forms readers 
 | DES | Design | Prefix of a design document, DES-000 for the design system and DES-F0 to DES-F5 for the screens of a feature | docs/design | Active |
 | ERD | Entity relationship diagram | A picture of the tables of a feature and how they link; prefix of the data documents, ERD-F0 to ERD-F5 | docs/data | Active |
 | GDE | Guide | Prefix of a how-to document, for example GDE-001 for the Docker setup | docs/guides | Active |
+| PRG | Progress dashboard | Prefix of the progress document, PRG-001, built from docs/progress/progress.json | docs/progress | Active |
 | DA | Data addition | A field or table the specification needs that the PRD data model lacks, for example DA-05. Proposed until the owner approves. | F0 to F4, Part B2 | Active |
 | EV | Event | A message that tells other features to refresh, for example EV-03 ProfileChanged | F0 to F4, section A5 | Active |
 | F-nnn | Finding | A finding in REG_01_History_Log.md, for example F-030 | REG-01 | Active |
@@ -235,3 +236,4 @@ Read the context before you assume a meaning.
 | 2026-11-23 | Added | LTS, UTC (section 3) | ADR-001 and ADR-004 use them | CHG-061 |
 | 2026-11-23 | Added | DES (section 4), SVG and CSS (section 3), TT (section 1) | The design documents DES-000 and DES-F0 use them | CHG-065 |
 | 2026-11-24 | Added | ERD, GDE (section 4), AMD, BIOS, CRLF, FK, GB, PDO, PK, RAM, UEFI, USD, USER, WSL (section 3) | GDE-001 and ERD-F0 use them | CHG-067 |
+| 2026-12-08 | Added | PRG (section 4) | PRG-001 (progress dashboard) uses it | CHG-074 |
