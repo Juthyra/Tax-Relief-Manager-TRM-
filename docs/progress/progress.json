@@ -107,12 +107,14 @@
       "depends_on": [
         "F5"
       ],
-      "note": "Data layer and the question logic are built (server side, no screens): questions B3.1, validation, clearing of hidden answers, completeness and the gate service. SRS-F0-03 is not counted until the screens and the no-skip flow exist. The offline approach and the UUID v5 namespace are decided. Next: dependants rules, copy forward, serving facts, then screens. History, lock and admin need the F1 tables and the F5 identity",
+      "note": "Server side built, no screens: data layer, questions, validation, completeness, the gate service and the dependants rules. SRS-F0-03 is not counted until the screens and the no-skip flow exist. Next: copy forward and serving profile facts, then screens (they need the front end and a sign-in). History, lock and admin need the F1 tables and the F5 identity",
       "done_srs": [
         "SRS-F0-02",
-        "SRS-F0-06"
+        "SRS-F0-06",
+        "SRS-F0-07"
       ],
       "tests_passing": [
+        "TC-F0-05",
         "TC-F0-22",
         "TC-F0-27",
         "TC-F0-29",
@@ -178,26 +180,30 @@
     }
   },
   "current": {
-    "title": "UUID v5 namespace pinned by a test",
-    "branch": "feature/SRS-F0-17-pin-namespace",
+    "title": "F0 dependants rules (server side)",
+    "branch": "feature/SRS-F0-07-dependants",
     "ref": "this pull request",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "SRS-F0-17 and SD-F0-09: a test pins the namespace 7c1e4b52-3d0a-4a8e-9f6b-2a5d8e1c9b30 and the exact profile_id and copied dependant_id it gives; the constant is marked as owner-approved and never to change"
+      "SRS-F0-07: add, change and soft-remove a dependant (DependantService); at most 20 per YA; nickname 1 to 50 characters; date of birth required, valid, not in the future and not more than 120 years ago; type child or parent; a parent has none of the child-only fields",
+      "Age at the end of the YA (31 December), the card line Age at 31/12/y: n, and Complete or Incomplete per dependant (the same rule the gate uses)",
+      "Every add, change and removal inserts a new version row (new row_id, same dependant_id and person_key, version_no + 1); no change writes nothing; the profile row and dependants_confirmed are never touched"
     ],
     "verified": [
-      "The expected ids were made by Python uuid.uuid5 (a second implementation) and match the PHP output",
-      "docker compose exec app php artisan test: 35 passed (150 assertions); the 32 earlier tests still pass"
+      "docker compose exec app php artisan test: 45 passed (233 assertions), PostgreSQL 18; the 35 earlier tests still pass",
+      "TC-F0-05 is run in full (1900 date, future date, empty nickname, 21st dependant: each an error and nothing saved)",
+      "The ages of B3.2 (Aina 16, 17, 18; Hakim 18, 19, 20; Zara 17, 18, 19 in YA 2026, 2027, 2028) and which children are under 18 (Aina and Zara; Aina; nobody) are tested"
     ],
     "not_verified": [
-      "The browser side does not exist yet; it must use the same namespace when it is written",
-      "SRS-F0-17 is still only partly built (the device outbox and the Not synced chip are missing), so it is not counted as done"
+      "TC-F0-06 is not counted: its R20 effective cap (RM 4,000.00 in YA 2026, RM 2,000.00 in YA 2027) is calculated by F2, which is not built",
+      "No screen: the dependant cards, the form with its help text and the buttons These are all my dependants and I have no dependants do not exist",
+      "Not here yet: the lock of a filed YA (SRS-F0-10), EV-03 (SRS-F0-15), the copy to a new YA (SRS-F0-04), the change-history entries (SRS-F0-14)"
     ],
     "next": [
-      "F0 dependants rules (SRS-F0-07): 20 per YA, date of birth checks, age at YA end, soft removal; TC-F0-05 and 06",
-      "Copy forward (SRS-F0-04) and serving profile facts (SRS-F0-15); TC-F0-07, 08 and 32",
+      "Copy forward (SRS-F0-04) and serving profile facts with EV-03 (SRS-F0-15); TC-F0-07, 08 and 32",
       "Front end in the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
-      "F5 basic account, starting with SRS-F5-01 sign-up by invitation"
+      "F5 basic account, starting with SRS-F5-01 sign-up by invitation",
+      "Docs pull request: REG-01 entries for the F0 work after CHG-076 (readings below)"
     ],
     "blockers": [
       "Owner: the auth approach (own and small, or the Laravel Vue starter kit), needed before F5",
@@ -206,6 +212,18 @@
     ]
   },
   "history": [
+    {
+      "date": "2026-12-08",
+      "ref": "this pull request",
+      "by": "Claude (AI agent) for the owner",
+      "what": "F0 dependants rules (SRS-F0-07, TC-F0-05), server side"
+    },
+    {
+      "date": "2026-12-08",
+      "ref": "#34",
+      "by": "owner merged",
+      "what": "UUID v5 namespace pinned by a test (ProfileIdsTest)"
+    },
     {
       "date": "2026-12-08",
       "ref": "this pull request",
