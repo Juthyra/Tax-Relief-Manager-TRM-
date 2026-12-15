@@ -80,8 +80,8 @@
     },
     {
       "item": "Front end: Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9",
-      "done": false,
-      "note": "Not in the compose file yet"
+      "done": true,
+      "note": "In compose: node:26.13.1 service (non-root, healthcheck, polling for Windows); Vite 8.3.8, Vue 3.5.46, Inertia 3.11.0 with inertia-laravel 3.8.0, TypeScript 5.9.3 strict; one Home page checked in a browser with hot reload"
     },
     {
       "item": "Mailpit (mail catcher)",
@@ -107,7 +107,7 @@
       "depends_on": [
         "F5"
       ],
-      "note": "Server side built, no screens: data layer, questions, validation, completeness, the gate service, the dependants rules, the copy to a new YA and the profile facts served to F1 to F4 (SRS-F0-15 is not counted: the lock needs F1). SRS-F0-03 is not counted until the screens and the no-skip flow exist. Next: front end and sign-in, then the screens. History, lock and admin need the F1 tables and the F5 identity",
+      "note": "Server side built, no screens: data layer, questions, validation, completeness, the gate service, the dependants rules, the copy to a new YA and the profile facts served to F1 to F4 (SRS-F0-15 is not counted: the lock needs F1). SRS-F0-03 is not counted until the screens and the no-skip flow exist. The front end is in place; next: a sign-in, then the screens. History, lock and admin need the F1 tables and the F5 identity",
       "done_srs": [
         "SRS-F0-02",
         "SRS-F0-04",
@@ -183,37 +183,39 @@
     }
   },
   "current": {
-    "title": "F0 copy forward to a new YA and serving profile facts (server side)",
-    "branch": "feature/SRS-F0-04-copy-forward",
+    "title": "Front end in the compose file: Vite, Vue, Inertia, TypeScript",
+    "branch": "feature/ADR-001-frontend-stack",
     "ref": "this pull request",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "SRS-F0-04: ProfileCopier makes the profile of a YA when it has none: a draft copy of the nearest earlier YA (else the nearest later), every fact, every dependant not removed with a new row_id and a UUID v5 dependant_id and the same person_key, dependants_confirmed false, created by the SYSTEM user; nothing is copied over an existing row; a YA without a rule set gets no row; the notice Profile for YA y was copied from YA s on dd/mm/yyyy. Check it; Confirm profile (draft to active, facts unchanged)",
-      "SRS-F0-15 in part: ProfileFacts serves the profile of one YA (facts, completeness, dependants with age at the period end, removed ones left out), makes the copy first, answers with an empty profile and no row for a YA without a rule set; the YA selector list (newest first); EV-03 ProfileChanged is raised after every profile save, dependant save and copy",
-      "RuleSetYears contract with a stand-in from config/trm.php (2025, 2026, 2027) until F2 owns the list",
-      "Bug fixed in ProfileStore: a new version saved with the same client time as the current row left the old row current; a tie now goes to the higher version_no (regression test added)"
+      "ADR-001 decisions 1 and 5: a node service in compose (node:26.13.1, non-root uid 1000, no-new-privileges, cap_drop ALL, limits, healthcheck, node_modules in a named volume) with the Vite dev server on 127.0.0.1:5173",
+      "Pinned packages: vue 3.5.46, @inertiajs/vue3 and @inertiajs/vite 3.11.0, vite 8.3.8, typescript 5.9.3 (strict), @vitejs/plugin-vue 6.1.1, vue-tsc 3.4.1; inertiajs/inertia-laravel 3.8.0 on the server",
+      "Inertia wired end to end: HandleInertiaRequests middleware, root view app.blade.php, resources/js/app.ts, a Home page, vite.config.ts and tsconfig.json; the Laravel welcome page and the Bunny fonts download were removed",
+      "infra/local/README.md: the node service, the npm commands and the front end section"
     ],
     "verified": [
-      "docker compose exec app php artisan test: 56 passed (359 assertions), PostgreSQL 18; the 45 earlier tests still pass",
-      "TC-F0-08 and TC-F0-32 run in full by automated tests",
-      "TC-F0-07: the copy, the ids, the notice, the gate until the list is confirmed and the EV-03 are tested; it is not counted because it also needs the F2 gate screen and the R20 cap of RM 2,000.00",
-      "B3.2 ages in YA 2027 (Aina 17, Zara 18, Hakim 19) are returned by the served profile"
+      "docker compose exec app php artisan test: 59 passed (375 assertions) on PostgreSQL 18, with and without public/build; 3 new tests in FrontEndTest (Inertia component and props, JSON on an Inertia visit with the asset version, the mount point)",
+      "docker compose run node npm run build: vue-tsc passed and Vite built 578 modules into public/build",
+      "docker compose up -d --wait node: trm-node-1 healthy; /@vite/client answers 200; http://127.0.0.1:8000 serves the Inertia page with the Vite dev URLs",
+      "In a browser: the Home page rendered (heading at 24px, so Tailwind works) and an edit of Home.vue appeared without a reload (hot reload through the Windows bind mount)"
     ],
     "not_verified": [
-      "SRS-F0-15: locked is a placeholder (false); the lock is read from F1's UserTaxYear, which is not built (SRS-F0-10)",
-      "No screen, route or API: the notice buttons, the F0 YA selector and the gate screen are not built; EV-03 has no listener yet (F1 to F4 do not exist)",
-      "Two devices that both create the same YA offline are merged by the server rule of SD-F0-17, not tested here beyond the existing TC-F0-29 to 31",
-      "The F2 list of YAs with a rule set is a config stand-in"
+      "Production build served by Laravel without the dev server was not opened in a browser (only built)",
+      "No test runner for the browser code yet (Vitest is not added; the engine package and its tests come with F1)",
+      "No design tokens yet: DES-000 tokens.css and the components are not applied; the page is a placeholder",
+      "The device store, the sync and the PWA service worker (ADR-001 decision 5) are not built",
+      "The digest of node:26.13.1 on this machine (sha256:f8e5d4bb...) differs from the one written in GDE-001 (sha256:e18c3ccd...); both can be right (a platform digest against an index digest) but it was not compared"
     ],
     "next": [
-      "Front end in the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9) and the hybrid data layer",
       "F5 basic account, starting with SRS-F5-01 sign-up by invitation (needs the auth approach)",
-      "F0 apply to later YAs (SRS-F0-09) and the change history (SRS-F0-14), server side",
-      "Docs pull request: REG-01 entries for the F0 work since CHG-076, with my readings"
+      "Docs pull request: REG-01 entries for the F0 work since CHG-076, the front end and the node digest note in GDE-001",
+      "Security: composer audit lists 14 advisories on laravel/framework 13.44.1 (fixed in 13.46.0 or later), guzzlehttp/guzzle and nesbot/carbon; ADR-001 pins 13.44.1, so an update needs the owner's yes",
+      "Design tokens and the first F0 screens (DES-000, DES-F0) once a sign-in exists",
+      "Vitest and the engine package for F1"
     ],
     "blockers": [
       "Owner: the auth approach (own and small, or the Laravel Vue starter kit), needed before F5",
-      "Screens need the front end in the compose file and a sign-in",
+      "Owner: whether to move to Laravel 13.46 or later now for the security advisories (ADR-001 version change)",
       "F0 lock, history and admin support need the F1 tables and the F5 identity"
     ]
   },
@@ -222,6 +224,12 @@
       "date": "2026-12-08",
       "ref": "this pull request",
       "by": "Claude (AI agent) for the owner",
+      "what": "Front end in compose: Vite 8, Vue 3.5, Inertia 3, TypeScript 5.9; Inertia page checked in a browser"
+    },
+    {
+      "date": "2026-12-08",
+      "ref": "#36",
+      "by": "owner merged",
       "what": "F0 copy forward and serving profile facts (SRS-F0-04, TC-F0-08, TC-F0-32), EV-03, tie fix in ProfileStore"
     },
     {
@@ -232,26 +240,14 @@
     },
     {
       "date": "2026-12-08",
-      "ref": "this pull request",
-      "by": "Claude (AI agent) for the owner",
-      "what": "F0 dependants rules (SRS-F0-07, TC-F0-05), server side"
-    },
-    {
-      "date": "2026-12-08",
       "ref": "#34",
       "by": "owner merged",
       "what": "UUID v5 namespace pinned by a test (ProfileIdsTest)"
     },
     {
       "date": "2026-12-08",
-      "ref": "this pull request",
-      "by": "Claude (AI agent) for the owner",
-      "what": "UUID v5 namespace pinned by a test (ProfileIdsTest)"
-    },
-    {
-      "date": "2026-12-08",
-      "ref": "this pull request (CHG-076)",
-      "by": "Claude (AI agent) for the owner",
+      "ref": "#33 (CHG-076)",
+      "by": "owner merged",
       "what": "Offline approach (hybrid), UUID v5 namespace and the three offline rules decided; ADR-001 1.2, F0 0.14, F1 0.15"
     },
     {
@@ -262,8 +258,8 @@
     },
     {
       "date": "2026-12-08",
-      "ref": "this pull request (CHG-075)",
-      "by": "Claude (AI agent) for the owner",
+      "ref": "#31 (CHG-075)",
+      "by": "owner merged",
       "what": "F0 data layer and four passing F0 tests recorded; stack run on the owner's machine"
     },
     {
