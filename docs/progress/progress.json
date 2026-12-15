@@ -178,38 +178,40 @@
     }
   },
   "current": {
-    "title": "Offline approach, UUID v5 namespace and the three offline rules decided",
-    "branch": "docs/CHG-076-offline-and-namespace",
-    "ref": "this pull request (CHG-076)",
+    "title": "UUID v5 namespace pinned by a test",
+    "branch": "feature/SRS-F0-17-pin-namespace",
+    "ref": "this pull request",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "ADR-001 at 1.2: decision 5 is the hybrid offline approach (option A), decision 6 (ids on the device, a pure engine, one data layer) is approved",
-      "OI-F1-05 answered in F1 (0.15); the namespace 7c1e4b52-3d0a-4a8e-9f6b-2a5d8e1c9b30 of the UUID v5 ids is written into SRS-F0-17 and SD-F0-09 (F0 0.14)",
-      "REG-01 (prompts P-144 to P-153, findings F-102 and F-103) and REG-02 (CHG-076) updated; the dashboard shows the offline decision as done"
+      "SRS-F0-17 and SD-F0-09: a test pins the namespace 7c1e4b52-3d0a-4a8e-9f6b-2a5d8e1c9b30 and the exact profile_id and copied dependant_id it gives; the constant is marked as owner-approved and never to change"
     ],
     "verified": [
-      "build.py: 0 errors; changelog.py rebuilt REG-02 and only the rows of SRS-F0-17, SD-F0-09 and OI-F1-05, the versions of F0 and F1 and the new CHG row changed",
-      "progress.py --check: 0 errors; acronym check and standard check pass (run through a path wrapper on Windows)"
+      "The expected ids were made by Python uuid.uuid5 (a second implementation) and match the PHP output",
+      "docker compose exec app php artisan test: 35 passed (150 assertions); the 32 earlier tests still pass"
     ],
     "not_verified": [
-      "No code changed: the hybrid is decided, not built (no device store, no front end in the compose file)",
-      "The test that pins the namespace value in code is not written yet (a code pull request, now that #32 is merged)",
-      "How GitHub draws the dashboard is checked in the pull request preview"
+      "The browser side does not exist yet; it must use the same namespace when it is written",
+      "SRS-F0-17 is still only partly built (the device outbox and the Not synced chip are missing), so it is not counted as done"
     ],
     "next": [
-      "Owner: review and merge this pull request; decide the order of work (F5 first, or more F0) and the auth approach",
-      "Code pull request after #32: a test that pins the namespace value in ProfileIds",
-      "Add the front end to the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
-      "F0 dependants rules (SRS-F0-07), copy forward (SRS-F0-04) and serving profile facts (SRS-F0-15), all server side",
+      "F0 dependants rules (SRS-F0-07): 20 per YA, date of birth checks, age at YA end, soft removal; TC-F0-05 and 06",
+      "Copy forward (SRS-F0-04) and serving profile facts (SRS-F0-15); TC-F0-07, 08 and 32",
+      "Front end in the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
       "F5 basic account, starting with SRS-F5-01 sign-up by invitation"
     ],
     "blockers": [
-      "Owner: the order of work and the auth approach (own and small, or the Laravel Vue starter kit)",
+      "Owner: the auth approach (own and small, or the Laravel Vue starter kit), needed before F5",
       "Screens need the front end in the compose file and a sign-in",
       "F0 lock, history and admin support need the F1 tables and the F5 identity"
     ]
   },
   "history": [
+    {
+      "date": "2026-12-08",
+      "ref": "this pull request",
+      "by": "Claude (AI agent) for the owner",
+      "what": "UUID v5 namespace pinned by a test (ProfileIdsTest)"
+    },
     {
       "date": "2026-12-08",
       "ref": "this pull request (CHG-076)",

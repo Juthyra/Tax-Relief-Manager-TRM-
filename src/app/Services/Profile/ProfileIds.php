@@ -14,8 +14,9 @@ use Ramsey\Uuid\Uuid;
 final class ProfileIds
 {
     /**
-     * The fixed namespace of the UUID v5 ids. PROPOSED: SRS-F0-17 says "a fixed namespace" but names none.
-     * It must never change: every profile_id on every device is derived from it.
+     * The fixed namespace of the UUID v5 ids. Approved by the owner on 08/12/2026 (SRS-F0-17, SD-F0-09).
+     * NEVER CHANGE IT: every profile_id and copied dependant_id on every device and on the server is derived from it.
+     * ProfileIdsTest pins the exact ids that it gives.
      */
     public const NAMESPACE = '7c1e4b52-3d0a-4a8e-9f6b-2a5d8e1c9b30';
 
