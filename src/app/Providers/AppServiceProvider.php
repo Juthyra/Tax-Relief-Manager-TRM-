@@ -11,7 +11,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // F2 will replace this stand-in with the real list of YAs that have a rule set.
+        $this->app->bind(\App\Contracts\RuleSetYears::class, \App\Services\Profile\ConfiguredRuleSetYears::class);
     }
 
     /**

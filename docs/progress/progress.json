@@ -107,19 +107,22 @@
       "depends_on": [
         "F5"
       ],
-      "note": "Server side built, no screens: data layer, questions, validation, completeness, the gate service and the dependants rules. SRS-F0-03 is not counted until the screens and the no-skip flow exist. Next: copy forward and serving profile facts, then screens (they need the front end and a sign-in). History, lock and admin need the F1 tables and the F5 identity",
+      "note": "Server side built, no screens: data layer, questions, validation, completeness, the gate service, the dependants rules, the copy to a new YA and the profile facts served to F1 to F4 (SRS-F0-15 is not counted: the lock needs F1). SRS-F0-03 is not counted until the screens and the no-skip flow exist. Next: front end and sign-in, then the screens. History, lock and admin need the F1 tables and the F5 identity",
       "done_srs": [
         "SRS-F0-02",
+        "SRS-F0-04",
         "SRS-F0-06",
         "SRS-F0-07"
       ],
       "tests_passing": [
         "TC-F0-05",
+        "TC-F0-08",
         "TC-F0-22",
         "TC-F0-27",
         "TC-F0-29",
         "TC-F0-30",
         "TC-F0-31",
+        "TC-F0-32",
         "TC-F0-33"
       ]
     },
@@ -180,30 +183,33 @@
     }
   },
   "current": {
-    "title": "F0 dependants rules (server side)",
-    "branch": "feature/SRS-F0-07-dependants",
+    "title": "F0 copy forward to a new YA and serving profile facts (server side)",
+    "branch": "feature/SRS-F0-04-copy-forward",
     "ref": "this pull request",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "SRS-F0-07: add, change and soft-remove a dependant (DependantService); at most 20 per YA; nickname 1 to 50 characters; date of birth required, valid, not in the future and not more than 120 years ago; type child or parent; a parent has none of the child-only fields",
-      "Age at the end of the YA (31 December), the card line Age at 31/12/y: n, and Complete or Incomplete per dependant (the same rule the gate uses)",
-      "Every add, change and removal inserts a new version row (new row_id, same dependant_id and person_key, version_no + 1); no change writes nothing; the profile row and dependants_confirmed are never touched"
+      "SRS-F0-04: ProfileCopier makes the profile of a YA when it has none: a draft copy of the nearest earlier YA (else the nearest later), every fact, every dependant not removed with a new row_id and a UUID v5 dependant_id and the same person_key, dependants_confirmed false, created by the SYSTEM user; nothing is copied over an existing row; a YA without a rule set gets no row; the notice Profile for YA y was copied from YA s on dd/mm/yyyy. Check it; Confirm profile (draft to active, facts unchanged)",
+      "SRS-F0-15 in part: ProfileFacts serves the profile of one YA (facts, completeness, dependants with age at the period end, removed ones left out), makes the copy first, answers with an empty profile and no row for a YA without a rule set; the YA selector list (newest first); EV-03 ProfileChanged is raised after every profile save, dependant save and copy",
+      "RuleSetYears contract with a stand-in from config/trm.php (2025, 2026, 2027) until F2 owns the list",
+      "Bug fixed in ProfileStore: a new version saved with the same client time as the current row left the old row current; a tie now goes to the higher version_no (regression test added)"
     ],
     "verified": [
-      "docker compose exec app php artisan test: 45 passed (233 assertions), PostgreSQL 18; the 35 earlier tests still pass",
-      "TC-F0-05 is run in full (1900 date, future date, empty nickname, 21st dependant: each an error and nothing saved)",
-      "The ages of B3.2 (Aina 16, 17, 18; Hakim 18, 19, 20; Zara 17, 18, 19 in YA 2026, 2027, 2028) and which children are under 18 (Aina and Zara; Aina; nobody) are tested"
+      "docker compose exec app php artisan test: 56 passed (359 assertions), PostgreSQL 18; the 45 earlier tests still pass",
+      "TC-F0-08 and TC-F0-32 run in full by automated tests",
+      "TC-F0-07: the copy, the ids, the notice, the gate until the list is confirmed and the EV-03 are tested; it is not counted because it also needs the F2 gate screen and the R20 cap of RM 2,000.00",
+      "B3.2 ages in YA 2027 (Aina 17, Zara 18, Hakim 19) are returned by the served profile"
     ],
     "not_verified": [
-      "TC-F0-06 is not counted: its R20 effective cap (RM 4,000.00 in YA 2026, RM 2,000.00 in YA 2027) is calculated by F2, which is not built",
-      "No screen: the dependant cards, the form with its help text and the buttons These are all my dependants and I have no dependants do not exist",
-      "Not here yet: the lock of a filed YA (SRS-F0-10), EV-03 (SRS-F0-15), the copy to a new YA (SRS-F0-04), the change-history entries (SRS-F0-14)"
+      "SRS-F0-15: locked is a placeholder (false); the lock is read from F1's UserTaxYear, which is not built (SRS-F0-10)",
+      "No screen, route or API: the notice buttons, the F0 YA selector and the gate screen are not built; EV-03 has no listener yet (F1 to F4 do not exist)",
+      "Two devices that both create the same YA offline are merged by the server rule of SD-F0-17, not tested here beyond the existing TC-F0-29 to 31",
+      "The F2 list of YAs with a rule set is a config stand-in"
     ],
     "next": [
-      "Copy forward (SRS-F0-04) and serving profile facts with EV-03 (SRS-F0-15); TC-F0-07, 08 and 32",
-      "Front end in the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
-      "F5 basic account, starting with SRS-F5-01 sign-up by invitation",
-      "Docs pull request: REG-01 entries for the F0 work after CHG-076 (readings below)"
+      "Front end in the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9) and the hybrid data layer",
+      "F5 basic account, starting with SRS-F5-01 sign-up by invitation (needs the auth approach)",
+      "F0 apply to later YAs (SRS-F0-09) and the change history (SRS-F0-14), server side",
+      "Docs pull request: REG-01 entries for the F0 work since CHG-076, with my readings"
     ],
     "blockers": [
       "Owner: the auth approach (own and small, or the Laravel Vue starter kit), needed before F5",
@@ -212,6 +218,18 @@
     ]
   },
   "history": [
+    {
+      "date": "2026-12-08",
+      "ref": "this pull request",
+      "by": "Claude (AI agent) for the owner",
+      "what": "F0 copy forward and serving profile facts (SRS-F0-04, TC-F0-08, TC-F0-32), EV-03, tie fix in ProfileStore"
+    },
+    {
+      "date": "2026-12-08",
+      "ref": "#35",
+      "by": "owner merged",
+      "what": "F0 dependants rules (SRS-F0-07, TC-F0-05), server side"
+    },
     {
       "date": "2026-12-08",
       "ref": "this pull request",
