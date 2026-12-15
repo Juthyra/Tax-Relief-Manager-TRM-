@@ -107,9 +107,14 @@
       "depends_on": [
         "F5"
       ],
-      "note": "Data layer merged (pull request #29): profile, dependant and household link tables, id checks, version saving. No SRS is fully built yet; questions, gate and screens are next. History, lock and admin need the F1 tables and the F5 identity",
-      "done_srs": [],
+      "note": "Data layer and the question logic are built (server side, no screens): questions B3.1, validation, clearing of hidden answers, completeness and the gate service. SRS-F0-03 is not counted until the screens and the no-skip flow exist. The offline approach and the UUID v5 namespace are decided. Next: dependants rules, copy forward, serving facts, then screens. History, lock and admin need the F1 tables and the F5 identity",
+      "done_srs": [
+        "SRS-F0-02",
+        "SRS-F0-06"
+      ],
       "tests_passing": [
+        "TC-F0-22",
+        "TC-F0-27",
         "TC-F0-29",
         "TC-F0-30",
         "TC-F0-31",
@@ -188,11 +193,11 @@
     ],
     "not_verified": [
       "No code changed: the hybrid is decided, not built (no device store, no front end in the compose file)",
-      "Pull request #32 (F0 questions and gate) is open and not merged; the test that pins the namespace in code comes after it",
+      "The test that pins the namespace value in code is not written yet (a code pull request, now that #32 is merged)",
       "How GitHub draws the dashboard is checked in the pull request preview"
     ],
     "next": [
-      "Owner: review and merge pull request #32, then this one; decide the order of work (F5 first, or more F0) and the auth approach",
+      "Owner: review and merge this pull request; decide the order of work (F5 first, or more F0) and the auth approach",
       "Code pull request after #32: a test that pins the namespace value in ProfileIds",
       "Add the front end to the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
       "F0 dependants rules (SRS-F0-07), copy forward (SRS-F0-04) and serving profile facts (SRS-F0-15), all server side",
@@ -210,6 +215,12 @@
       "ref": "this pull request (CHG-076)",
       "by": "Claude (AI agent) for the owner",
       "what": "Offline approach (hybrid), UUID v5 namespace and the three offline rules decided; ADR-001 1.2, F0 0.14, F1 0.15"
+    },
+    {
+      "date": "2026-12-08",
+      "ref": "#32",
+      "by": "owner merged",
+      "what": "F0 questions, validation, completeness and the gate service (SRS-F0-02, SRS-F0-06; SRS-F0-03 in part), 14 tests"
     },
     {
       "date": "2026-12-08",
