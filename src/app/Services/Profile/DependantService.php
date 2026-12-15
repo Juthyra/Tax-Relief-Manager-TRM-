@@ -3,6 +3,8 @@
 namespace App\Services\Profile;
 
 use App\Models\Dependant;
+use App\Events\ProfileChanged;
+use App\Models\TaxpayerProfile;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
 
@@ -53,7 +55,7 @@ final class DependantService
             'updated_at' => $at, 'updated_by' => $actorId,
         ];
 
-        return ['saved' => true, 'dependant' => $this->store->saveDependantRow($row), 'errors' => []];
+        return ['saved' => true, 'dependant' => $this->raised($year, $this->store->saveDependantRow($row)), 'errors' => []];
     }
 
     /**
@@ -80,7 +82,7 @@ final class DependantService
             return ['saved' => false, 'dependant' => $current, 'errors' => []]; // no change, no write (SRS-F0-08 point 3)
         }
 
-        return ['saved' => true, 'dependant' => $this->nextVersion($current, $clean, $actorId, $at), 'errors' => []];
+        return ['saved' => true, 'dependant' => $this->raised($year, $this->nextVersion($current, $clean, $actorId, $at)), 'errors' => []];
     }
 
     /**
@@ -100,7 +102,16 @@ final class DependantService
 
         $removed = $this->nextVersion($current, $this->clean($this->inputOf($current)), $actorId, $at, ['deleted_at' => $at, 'deleted_by' => $actorId]);
 
-        return ['saved' => true, 'dependant' => $removed, 'errors' => []];
+        return ['saved' => true, 'dependant' => $this->raised($year, $removed), 'errors' => []];
+    }
+
+    /** EV-03 after every dependant save (SRS-F0-15 point 4): the version is that of the profile row, or null while there is none. */
+    private function raised(int $year, Dependant $saved): Dependant
+    {
+        $version = TaxpayerProfile::query()->where('profile_id', $saved->profile_id)->where('is_current', true)->value('version_no');
+        event(new ProfileChanged($year, $saved->profile_id, $version === null ? null : (int) $version));
+
+        return $saved;
     }
 
     /**

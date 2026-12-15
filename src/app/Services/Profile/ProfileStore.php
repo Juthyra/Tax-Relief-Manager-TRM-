@@ -97,7 +97,8 @@ final class ProfileStore
 
             $current = $siblings->firstWhere('is_current', true);
             $editedAt = CarbonImmutable::parse($row['updated_at']);
-            $becomesCurrent = $current === null || $editedAt->greaterThan($current->updated_at);
+            // A tie goes to the row that arrives with the higher version_no, so two saves in the same instant still end on the latest one.
+            $becomesCurrent = $current === null || $editedAt->greaterThanOrEqualTo($current->updated_at);
 
             if ($becomesCurrent && $current !== null) {
                 $model::query()->whereKey($current->getKey())->update(['is_current' => false]);

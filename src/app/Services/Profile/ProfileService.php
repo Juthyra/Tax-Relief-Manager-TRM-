@@ -2,6 +2,7 @@
 
 namespace App\Services\Profile;
 
+use App\Events\ProfileChanged;
 use App\Models\TaxpayerProfile;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -85,8 +86,41 @@ final class ProfileService
         ] + $facts;
 
         $profile = $this->store->saveProfileRow($row);
+        event(new ProfileChanged($year, $profile->profile_id, $profile->version_no));
 
         return ['saved' => true, 'profile' => $profile, 'errors' => [], 'warnings' => $check['warnings'], 'cleared' => $cleared];
+    }
+
+    /**
+     * "Confirm profile" on the notice of a copied profile (SRS-F0-04 point 4): state draft becomes active, the facts do not change.
+     *
+     * @return array{saved: bool, profile: ?TaxpayerProfile}
+     */
+    public function confirmProfile(string $userId, int $year, string $actorId, ?CarbonImmutable $at = null): array
+    {
+        $at ??= CarbonImmutable::now('UTC');
+        $current = $this->current($userId, $year);
+
+        if ($current === null || $current->state === 'active') {
+            return ['saved' => false, 'profile' => $current];
+        }
+
+        $row = ProfileGate::factsOf($current) + [
+            'row_id' => (string) Str::uuid7(),
+            'profile_id' => $current->profile_id,
+            'version_no' => $current->version_no + 1,
+            'user_id' => $userId,
+            'year' => $year,
+            'copied_from_year' => $current->copied_from_year,
+            'state' => 'active',
+            'joint_assessment' => $current->joint_assessment,
+            'created_at' => $at, 'created_by' => $actorId,
+            'updated_at' => $at, 'updated_by' => $actorId,
+        ];
+        $profile = $this->store->saveProfileRow($row);
+        event(new ProfileChanged($year, $profile->profile_id, $profile->version_no));
+
+        return ['saved' => true, 'profile' => $profile];
     }
 
     /**

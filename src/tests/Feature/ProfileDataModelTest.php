@@ -157,6 +157,17 @@ class ProfileDataModelTest extends TestCase
         $this->assertSame('single', $v1->fresh()->marital_status); // nothing updated in place
     }
 
+    // Two saves with the same client time: the later version is current (a tie must not leave the older row current)
+    public function test_next_version_with_the_same_client_time_becomes_current(): void
+    {
+        $v1 = $this->store->saveProfileRow($this->profileRow(['updated_at' => '2026-12-08 10:00:00']));
+        $v2 = $this->store->saveProfileRow($this->profileRow(['version_no' => 2, 'marital_status' => 'married', 'updated_at' => '2026-12-08 10:00:00']));
+
+        $this->assertTrue($v2->fresh()->is_current);
+        $this->assertFalse($v1->fresh()->is_current);
+        $this->assertSame(1, TaxpayerProfile::where('is_current', true)->count());
+    }
+
     // TC-F0-30, SD-F0-17: two devices send version 5; the later client edit time is current
     public function test_version_clash_takes_next_free_number_and_later_edit_wins(): void
     {
