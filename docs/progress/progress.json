@@ -9,7 +9,7 @@
     {
       "item": "ADR-001 to ADR-004 approved",
       "done": true,
-      "note": "ADR-001 is at 1.1 (stable versions); ADR-003 still says Sail or an own compose file, but the code uses an own compose file"
+      "note": "ADR-001 is at 1.2 (offline approach and the three offline rules decided on 08/12/2026); ADR-003 still says Sail or an own compose file, but the code uses an own compose file"
     },
     {
       "item": "URS and SRS F0 to F5 approved as version 1.0",
@@ -95,8 +95,8 @@
     },
     {
       "item": "Offline approach decided (OI-F1-05)",
-      "done": false,
-      "note": "A decision for the owner; needed before the F0 and F1 data layer"
+      "done": true,
+      "note": "Hybrid (option A), decided by the owner on 08/12/2026 and written into ADR-001 1.2 and OI-F1-05; the device store is not built yet"
     }
   ],
   "features": {
@@ -107,7 +107,7 @@
       "depends_on": [
         "F5"
       ],
-      "note": "Data layer and the question logic are built (server side, no screens): questions B3.1, validation, clearing of hidden answers, completeness and the gate service. SRS-F0-03 is not counted until the screens and the no-skip flow exist. Next: dependants rules, guided creation and the profile screen. History, lock and admin need the F1 tables and the F5 identity",
+      "note": "Data layer and the question logic are built (server side, no screens): questions B3.1, validation, clearing of hidden answers, completeness and the gate service. SRS-F0-03 is not counted until the screens and the no-skip flow exist. The offline approach and the UUID v5 namespace are decided. Next: dependants rules, copy forward, serving facts, then screens. History, lock and admin need the F1 tables and the F5 identity",
       "done_srs": [
         "SRS-F0-02",
         "SRS-F0-06"
@@ -178,46 +178,48 @@
     }
   },
   "current": {
-    "title": "F0 questions, validation, completeness and the gate (server side)",
-    "branch": "feature/SRS-F0-02-questions-and-gate",
-    "ref": "this pull request",
+    "title": "Offline approach, UUID v5 namespace and the three offline rules decided",
+    "branch": "docs/CHG-076-offline-and-namespace",
+    "ref": "this pull request (CHG-076)",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "SRS-F0-02: the 13 questions of B3.1 with their Shown-when rules; hidden answers are set to null in the same new version and the cleared answers are returned; residency No refused with the R1 message; account name (1 to 100) and language (en or ms)",
-      "SRS-F0-06: errors (invalid date, price at or below 0, above RM 99,999,999.99 or with a third decimal, spouse or alimony answer for a hidden question) and the three first-home warnings",
-      "SRS-F0-03 in part: completeness count and rounded-down percentage, Incomplete or Complete, the list of open questions, the next open question, and a gate service (status and assertComplete) for F1 to F4; Q7 counts only when the list is confirmed and every dependant is complete",
-      "SRS-F0-08 point 3: a save that changes no value writes nothing; every answered form is one new version through ProfileStore",
-      "Added confirmDependants: not offered while a dependant is incomplete (SRS-F0-07 point 5, the rule only)"
+      "ADR-001 at 1.2: decision 5 is the hybrid offline approach (option A), decision 6 (ids on the device, a pure engine, one data layer) is approved",
+      "OI-F1-05 answered in F1 (0.15); the namespace 7c1e4b52-3d0a-4a8e-9f6b-2a5d8e1c9b30 of the UUID v5 ids is written into SRS-F0-17 and SD-F0-09 (F0 0.14)",
+      "REG-01 (prompts P-144 to P-153, findings F-102 and F-103) and REG-02 (CHG-076) updated; the dashboard shows the offline decision as done"
     ],
     "verified": [
-      "docker compose exec app php artisan test: 32 passed (146 assertions) on PostgreSQL 18 in trm_test; 18 earlier tests still pass",
-      "TC-F0-22 and TC-F0-27 are run in full by automated tests",
-      "TC-F0-01 to 04 and TC-F0-26 are tested for their rules (counts, labels, clearing, gate lifts after confirm), but each also needs a screen, the no-skip flow or the change-history label, so they are not counted"
+      "build.py: 0 errors; changelog.py rebuilt REG-02 and only the rows of SRS-F0-17, SD-F0-09 and OI-F1-05, the versions of F0 and F1 and the new CHG row changed",
+      "progress.py --check: 0 errors; acronym check and standard check pass (run through a path wrapper on Windows)"
     ],
     "not_verified": [
-      "No screen, route or API exists (there is no sign-in yet): the gate is a PHP service that F1 to F4 will call; the screen Complete your profile for YA y is not built",
-      "No Skip for now check, no guided creation, no offline run of the gate on the device",
-      "Change-history label Cleared (question no longer shown) (TC-F0-04) waits for SRS-F0-14",
-      "progress.py --check, build, acronym and standard checks: see the pull request description"
+      "No code changed: the hybrid is decided, not built (no device store, no front end in the compose file)",
+      "The test that pins the namespace value in code is not written yet (a code pull request, now that #32 is merged)",
+      "How GitHub draws the dashboard is checked in the pull request preview"
     ],
     "next": [
-      "Owner: review and merge this pull request; confirm the UUID v5 namespace and the offline approach (OI-F1-05)",
-      "Dependants rules (SRS-F0-07): 20 per YA, date of birth checks, age at YA end, removal; tests TC-F0-05 and 06",
-      "Copy forward to a new YA (SRS-F0-04) and serving profile facts with EV-03 (SRS-F0-15, TC-F0-32)",
-      "Profile screen and guided creation once the front end is in the compose file (SRS-F0-01, 05)",
-      "F5 basic account for a real identity, or the F1 tables for the filed lock, depending on the owner's order"
+      "Owner: review and merge this pull request; decide the order of work (F5 first, or more F0) and the auth approach",
+      "Code pull request after #32: a test that pins the namespace value in ProfileIds",
+      "Add the front end to the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
+      "F0 dependants rules (SRS-F0-07), copy forward (SRS-F0-04) and serving profile facts (SRS-F0-15), all server side",
+      "F5 basic account, starting with SRS-F5-01 sign-up by invitation"
     ],
     "blockers": [
-      "Owner: order of work (F5 first or more of F0), the offline approach, the UUID v5 namespace, the auth approach",
-      "Screens need Node, Vite, Inertia and Vue in the compose file (not added yet)",
+      "Owner: the order of work and the auth approach (own and small, or the Laravel Vue starter kit)",
+      "Screens need the front end in the compose file and a sign-in",
       "F0 lock, history and admin support need the F1 tables and the F5 identity"
     ]
   },
   "history": [
     {
       "date": "2026-12-08",
-      "ref": "this pull request",
+      "ref": "this pull request (CHG-076)",
       "by": "Claude (AI agent) for the owner",
+      "what": "Offline approach (hybrid), UUID v5 namespace and the three offline rules decided; ADR-001 1.2, F0 0.14, F1 0.15"
+    },
+    {
+      "date": "2026-12-08",
+      "ref": "#32",
+      "by": "owner merged",
       "what": "F0 questions, validation, completeness and the gate service (SRS-F0-02, SRS-F0-06; SRS-F0-03 in part), 14 tests"
     },
     {
