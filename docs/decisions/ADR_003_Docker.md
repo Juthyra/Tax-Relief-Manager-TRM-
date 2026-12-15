@@ -5,14 +5,14 @@
 | Document ID | ADR-003 |
 | Document type | ADR (architecture decision record) |
 | Product | Tax Relief Manager (TRM), Malaysia tax relief system (PWA) |
-| Version | 1.0 |
-| Status | Approved on 23/11/2026 (Sail or our own compose file stays open until the project is created) |
-| Date | 2026-11-23 (first written 2026-11-14) |
+| Version | 1.1 |
+| Status | Approved on 23/11/2026; version 1.1 (our own compose file, not Sail) approved by the owner on 15/12/2026 |
+| Date | 2026-12-15 (first written 2026-11-14) |
 | Owner | Champs (product owner) |
 | PRD reference | PRD-TRM section 7 (technology direction: portable parts, containers) |
 | Source | Owner prompts P-68 to P-78; stack choice of the owner on 23/11/2026 |
 | Change tracking | [REG-01 History log](../registers/REG_01_History_Log.md) |
-| Decided by | Owner: Docker only for development (23/11/2026, P-72 to P-75); approved as a record 23/11/2026 (P-77, P-78); Sail or our own file not decided |
+| Decided by | Owner: Docker only for development (23/11/2026, P-72 to P-75); approved as a record 23/11/2026 (P-77, P-78); our own compose file decided 15/12/2026 (P-171) |
 
 ## Question
 
@@ -23,14 +23,18 @@ Are environments built with containers?
 | Option | For | Against |
 | --- | --- | --- |
 | **A. Laravel Sail** (Laravel's own Docker environment) | Fast to start; one command; the same setup for both developers | Sail is for local development only; I did not confirm that its containers run as a non-root user and use pinned image tags, which this project's rules require. This is checked when the project is created |
-| B. Our own `compose.yaml` (PHP, PostgreSQL, front-end build, mail catcher) | Full control of versions, users and healthchecks | More to write and keep |
+| B. Our own `compose.yaml` (PHP, PostgreSQL, front-end build, mail catcher) | Full control of versions, users and healthchecks | More to write and keep. **Chosen by the owner on 15/12/2026** |
 | ~~C. No containers (PHP and PostgreSQL installed on each laptop)~~ | | **Removed by the owner on 23/11/2026** |
 
 ## Decision and reason
 
 **Decided by the owner on 23/11/2026 (P-72 to P-75): 100% on Docker for development. The record and its rules are approved (P-77, P-78).** No PHP, Composer, Node or PostgreSQL is installed on a laptop. Every command runs in a container: `composer`, `artisan`, `npm` or `vite`, the tests and the database. Only Docker and Git are needed on a laptop. The document tools (the Python scripts that build the documents, the change log and the checks) are included in this decision.
 
-**Not decided:** Sail (option A) or our own `compose.yaml` (option B). The owner asked to keep talking about the stack and not start the project yet (P-73), so this is decided when the project is created, by checking Sail against the rules below. If Sail fails one, option B is used.
+**Decided by the owner on 15/12/2026 (P-171): option B, our own compose file** (`infra/local/compose.yaml`, with `Dockerfile` for the application and `Dockerfile.node` for the front-end build). It was used from the first code (pull request #26, and the front end in #37) and it meets the rules below: pinned image tags (`php:8.5.13-cli`, `node:26.13.1`, `postgres:18.7`), a non-root user in the application and the Node container, health checks on all three services, `no-new-privileges`, dropped capabilities and memory and processor limits.
+
+**What was and was not checked.** The text of 23/11/2026 planned to check Sail against the rules and to use option B only if Sail failed one. That check was not made: the owner chose option B without it. So this record says option B was chosen, and it does not say that Sail fails a rule. Sail was not tested.
+
+**Still open from the rules below:** the mail catcher (ADR-006) is not yet a service in the compose file; the container for the document tools is not built; the production images and the hosting are decided with ADR-005.
 
 **Later, when the project is created (not now):** a small container for the document tools (a pinned Python image, a non-root user, one command that runs the build and the four checks) and a change to how the `docs-check` workflow runs. The documents build the same way meanwhile.
 
