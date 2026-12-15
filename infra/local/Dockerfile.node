@@ -1,0 +1,10 @@
+# infra/local/Dockerfile.node - Node image for the front-end build and dev server (ADR-001, ADR-003)
+# Pinned tag, never latest. Non-root user `node` (uid 1000) comes with the image.
+FROM node:26.13.1
+
+WORKDIR /var/www/html
+
+# node_modules is a named volume; create it owned by node so the volume is writable
+RUN mkdir -p /var/www/html/node_modules && chown -R node:node /var/www/html
+
+USER node
