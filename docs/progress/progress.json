@@ -9,7 +9,7 @@
     {
       "item": "ADR-001 to ADR-004 approved",
       "done": true,
-      "note": "ADR-001 is at 1.2 (offline approach and the three offline rules decided on 08/12/2026); ADR-003 still says Sail or an own compose file, but the code uses an own compose file"
+      "note": "ADR-001 is at 1.2 (offline approach decided 08/12/2026); ADR-003 is at 1.1 (our own compose file, 15/12/2026)"
     },
     {
       "item": "URS and SRS F0 to F5 approved as version 1.0",
@@ -90,8 +90,8 @@
     },
     {
       "item": "ADR-003 records that Sail was not used",
-      "done": false,
-      "note": "Needs a docs pull request"
+      "done": true,
+      "note": "ADR-003 1.1, approved 15/12/2026: our own compose file; the check of Sail was not made and the record says so"
     },
     {
       "item": "Offline approach decided (OI-F1-05)",
@@ -185,32 +185,31 @@
     }
   },
   "current": {
-    "title": "Docs: the common-password list of SRS-F5-02 and the decisions of 15/12/2026 (CHG-077)",
-    "branch": "docs/CHG-077-password-list-and-session-decision",
+    "title": "Docs: ADR-003 records our own compose file (CHG-078)",
+    "branch": "docs/CHG-078-adr-003-own-compose-file",
     "ref": "this pull request",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "URS-SRS-F5 at 0.14: SRS-F5-02 item 2 now names the list (the 100,000 most used passwords of the pwdb list, entries of 12 characters or more, about 1,400), because the 10,000 list holds 10 such entries and does not refuse password1234 (TC-F5-03)",
-      "REG-02 CHG-077 and the status of SRS-F5-02; REG-01 prompts P-154 to P-168 and findings F-104 (owner decisions: no Laravel update for now, our own sign-in, the list, our own session table) and F-105 (my readings in pull requests #34 to #38)"
+      "ADR-003 at 1.1: the owner chose our own compose file (option B) on 15/12/2026; the text lists what the file has (pinned tags, non-root, health checks, limits) and what is still open (mail catcher, document-tools container, production images)",
+      "REG-02 CHG-078; REG-01 prompts P-169 to P-172 and finding F-106; the dashboard item for ADR-003 ticked"
     ],
     "verified": [
-      "python docs/tools/build.py: 0 errors; changelog.py rebuilt REG-02 and only the F5 row, the header rows and CHG-077 changed; acronym check, standard check and progress.py --check: 0 errors",
-      "build.py also rewrote F0 to F4 with line endings only; those files were put back and are not in this pull request"
+      "The facts in ADR-003 were read from infra/local/compose.yaml, Dockerfile and Dockerfile.node (php:8.5.13-cli, node:26.13.1, postgres:18.7; user app and node; health checks and limits on all three services)",
+      "build.py 0 errors, changelog.py rebuilt, acronym check, standard check and progress.py --check: 0 errors"
     ],
     "not_verified": [
-      "REG-01 prompts P-154 to P-168 were written afterwards from the conversation; the wording is shortened",
-      "The licence of the data under the pwdb list is not checked",
-      "ADR-003 is not changed: it still says Sail or our own compose file is not decided, and the owner has not decided it in words (finding F-105)"
+      "Sail was not tested against the rules; the record says the owner chose option B without that check",
+      "GDE-001 and REG-04 still say the choice is open and were not changed"
     ],
     "next": [
       "SRS-F5-05 and SRS-F5-08: sign-in and sessions in our own table of hashed tokens (14 days for a taxpayer, 30 minutes for an admin)",
       "SRS-F5-17: admin tools to make invitations",
-      "The sign-up and sign-in screens, then the first F0 screens",
-      "A small docs PR for ADR-003 (own compose file), when the owner says so"
+      "Mailpit in the compose file (ADR-003 and ADR-006)",
+      "The sign-up and sign-in screens, then the first F0 screens"
     ],
     "blockers": [
-      "Owner: ADR-003, record that our own compose file was used and Sail was not",
-      "Owner: the Laravel update (13.46 or later) before any staging use"
+      "Owner: the Laravel update (13.46 or later) before any staging use",
+      "Owner: whether GDE-001 and REG-04 should be corrected now"
     ]
   },
   "history": [
@@ -218,6 +217,12 @@
       "date": "2026-12-15",
       "ref": "this pull request",
       "by": "Claude (AI agent) for the owner",
+      "what": "Docs CHG-078: ADR-003 1.1, our own compose file decided"
+    },
+    {
+      "date": "2026-12-15",
+      "ref": "#39 (CHG-077)",
+      "by": "owner merged",
       "what": "Docs CHG-077: SRS-F5-02 common-password list, F5 at 0.14, decisions F-104 and readings F-105"
     },
     {
