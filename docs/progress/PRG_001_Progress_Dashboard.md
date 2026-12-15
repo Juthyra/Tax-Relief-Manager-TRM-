@@ -60,39 +60,35 @@ An arrow means the feature on the left must exist before the one on the right. C
 
 ## 3. This round
 
-**F5 sign-up by invitation, server side (SRS-F5-01, 02, 04)**. Branch `feature/SRS-F5-01-invitation-sign-up`, this pull request, by Claude (AI agent, through Hermes) for the owner, 2026-12-08.
+**Docs: the common-password list of SRS-F5-02 and the decisions of 15/12/2026 (CHG-077)**. Branch `docs/CHG-077-password-list-and-session-decision`, this pull request, by Claude (AI agent, through Hermes) for the owner, 2026-12-08.
 
 **Done**
 
-- Migration for credentials, invitations and consent_records (DA-22, DA-23) with checks: purpose, language, used_by and used_at together
-- PasswordPolicy (SRS-F5-02 items 1 and 2) with the common-password list: Pwdb_top-100000 from SecLists (an open licence), 12 characters or longer, 1,421 entries, chosen by the owner on 15/12/2026
-- Invitations (issue, check, consume in one statement, only a hash of the code stored, valid 7 days), SignUp service (email in lower case, Argon2id, CORE consent record version 1, no account enumeration, notice mail to a registered address), the sign-up endpoint with 10 attempts per hour per address
-- phpunit.xml now forces APP_ENV=testing (the container sets APP_ENV=local, so the forgery check was not skipped in tests)
+- URS-SRS-F5 at 0.14: SRS-F5-02 item 2 now names the list (the 100,000 most used passwords of the pwdb list, entries of 12 characters or more, about 1,400), because the 10,000 list holds 10 such entries and does not refuse password1234 (TC-F5-03)
+- REG-02 CHG-077 and the status of SRS-F5-02; REG-01 prompts P-154 to P-168 and findings F-104 (owner decisions: no Laravel update for now, our own sign-in, the list, our own session table) and F-105 (my readings in pull requests #34 to #38)
 
 **Verified (what was run, and the result)**
 
-- docker compose exec app php artisan test: 77 passed (451 assertions) on PostgreSQL 18, the database trm_test; 18 new tests in SignUpTest cover TC-F5-01 to TC-F5-03, the 7-day life, the 10 per hour limit, role and status that cannot be set, and the single-use invitation
+- python docs/tools/build.py: 0 errors; changelog.py rebuilt REG-02 and only the F5 row, the header rows and CHG-077 changed; acronym check, standard check and progress.py --check: 0 errors
+- build.py also rewrote F0 to F4 with line endings only; those files were put back and are not in this pull request
 
 **Not verified**
 
-- No screen: nothing was opened in a browser; the endpoint was only called from tests
-- The forgery-token path of a real browser request was not tried (tests skip it)
-- The licence of the data under the pwdb list is not checked; SecLists itself has an open licence
-- Timing of a registered against a new email was not measured; the hash is made before the lookup to keep them close
-- The verification email (SRS-F5-03), sign-in, sessions and the admin tools are not built
-- Two requests with the same new email at the same time were not tested (the code handles a unique violation)
+- REG-01 prompts P-154 to P-168 were written afterwards from the conversation; the wording is shortened
+- The licence of the data under the pwdb list is not checked
+- ADR-003 is not changed: it still says Sail or our own compose file is not decided, and the owner has not decided it in words (finding F-105)
 
 **Next steps, in order**
 
-1. Docs PR: correct the SRS-F5-02 wording about the common-password list (the spec says the 10,000 most used, which holds 10 entries of 12 characters or more and does not refuse password1234); REG-01 entries; note the Laravel security update decision (no, for now)
-2. SRS-F5-05 and SRS-F5-08: sign-in and sessions, the simple session; Laravel auth must read the hash from credentials (users.password stays empty)
-3. SRS-F5-17: admin tools to make invitations; until then an invitation is made from the console
-4. Sign-up screen and the consent text screen
+1. SRS-F5-05 and SRS-F5-08: sign-in and sessions in our own table of hashed tokens (14 days for a taxpayer, 30 minutes for an admin)
+2. SRS-F5-17: admin tools to make invitations
+3. The sign-up and sign-in screens, then the first F0 screens
+4. A small docs PR for ADR-003 (own compose file), when the owner says so
 
 **Blockers and decisions needed**
 
-- Owner: approve the docs PR for the SRS-F5-02 wording (asked, no answer yet)
-- Owner: a decision on sessions: Laravel database sessions or our own hashed-token table (SRS-F5-08, DA-22); the earlier question was about the starter kit and is closed
+- Owner: ADR-003, record that our own compose file was used and Sail was not
+- Owner: the Laravel update (13.46 or later) before any staging use
 
 ## 4. Documents and infrastructure
 
@@ -125,7 +121,8 @@ An arrow means the feature on the left must exist before the one on the right. C
 
 | Date | Pull request | By | What |
 | --- | --- | --- | --- |
-| 2026-12-15 | this pull request | Claude (AI agent) for the owner | F5 sign-up by invitation, server side: tables, password rules, invitations, sign-up service (SRS-F5-01, 02, 04 in part) |
+| 2026-12-15 | this pull request | Claude (AI agent) for the owner | Docs CHG-077: SRS-F5-02 common-password list, F5 at 0.14, decisions F-104 and readings F-105 |
+| 2026-12-15 | #38 | owner merged | F5 sign-up by invitation, server side: tables, password rules, invitations, sign-up service (SRS-F5-01, 02, 04 in part) |
 | 2026-12-08 | #37 | owner merged | Front end in compose: Vite 8, Vue 3.5, Inertia 3, TypeScript 5.9; Inertia page checked in a browser |
 | 2026-12-08 | #36 | owner merged | F0 copy forward and serving profile facts (SRS-F0-04, TC-F0-08, TC-F0-32), EV-03, tie fix in ProfileStore |
 | 2026-12-08 | #35 | owner merged | F0 dependants rules (SRS-F0-07, TC-F0-05), server side |
