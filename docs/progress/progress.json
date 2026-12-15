@@ -107,9 +107,14 @@
       "depends_on": [
         "F5"
       ],
-      "note": "Data layer merged (pull request #29): profile, dependant and household link tables, id checks, version saving. No SRS is fully built yet; questions, gate and screens are next. History, lock and admin need the F1 tables and the F5 identity",
-      "done_srs": [],
+      "note": "Data layer and the question logic are built (server side, no screens): questions B3.1, validation, clearing of hidden answers, completeness and the gate service. SRS-F0-03 is not counted until the screens and the no-skip flow exist. Next: dependants rules, guided creation and the profile screen. History, lock and admin need the F1 tables and the F5 identity",
+      "done_srs": [
+        "SRS-F0-02",
+        "SRS-F0-06"
+      ],
       "tests_passing": [
+        "TC-F0-22",
+        "TC-F0-27",
         "TC-F0-29",
         "TC-F0-30",
         "TC-F0-31",
@@ -173,40 +178,48 @@
     }
   },
   "current": {
-    "title": "F0 data layer recorded on the dashboard",
-    "branch": "docs/CHG-075-f0-data-layer-progress",
-    "ref": "this pull request (CHG-075)",
+    "title": "F0 questions, validation, completeness and the gate (server side)",
+    "branch": "feature/SRS-F0-02-questions-and-gate",
+    "ref": "this pull request",
     "by": "Claude (AI agent, through Hermes) for the owner",
     "done": [
-      "Recorded the F0 data layer of pull request #29 (SRS-F0-08, SRS-F0-17 and SRS-F0-19 in part): tables for profile, dependant and household link, id checks, version saving",
-      "Four F0 test cases now count as passing: TC-F0-29, TC-F0-30, TC-F0-31 and TC-F0-33",
-      "F0 changed from blocked to doing; no SRS is listed as done, because SRS-F0-08, 17 and 19 are only partly built",
-      "Infrastructure: the stack was started and the tests were run on the owner's machine"
+      "SRS-F0-02: the 13 questions of B3.1 with their Shown-when rules; hidden answers are set to null in the same new version and the cleared answers are returned; residency No refused with the R1 message; account name (1 to 100) and language (en or ms)",
+      "SRS-F0-06: errors (invalid date, price at or below 0, above RM 99,999,999.99 or with a third decimal, spouse or alimony answer for a hidden question) and the three first-home warnings",
+      "SRS-F0-03 in part: completeness count and rounded-down percentage, Incomplete or Complete, the list of open questions, the next open question, and a gate service (status and assertComplete) for F1 to F4; Q7 counts only when the list is confirmed and every dependant is complete",
+      "SRS-F0-08 point 3: a save that changes no value writes nothing; every answered form is one new version through ProfileStore",
+      "Added confirmDependants: not offered while a dependant is incomplete (SRS-F0-07 point 5, the rule only)"
     ],
     "verified": [
-      "docker compose ps: trm-app-1 and trm-db-1 healthy",
-      "php artisan test on main after the merge of #29: 18 passed (68 assertions) on PostgreSQL 18 in trm_test",
-      "migrate:fresh, migrate:rollback and migrate ran without error on the development database (before #29 was opened)"
+      "docker compose exec app php artisan test: 32 passed (146 assertions) on PostgreSQL 18 in trm_test; 18 earlier tests still pass",
+      "TC-F0-22 and TC-F0-27 are run in full by automated tests",
+      "TC-F0-01 to 04 and TC-F0-26 are tested for their rules (counts, labels, clearing, gate lifts after confirm), but each also needs a screen, the no-skip flow or the change-history label, so they are not counted"
     ],
     "not_verified": [
-      "SRS-F0-08 point 4 (save in under 100 ms, EV-03) and the device side of SRS-F0-17 (outbox, Not synced chip) are not built",
-      "TC-F0-32 waits for SRS-F0-15; the other 28 F0 test cases are not written",
-      "How GitHub draws the updated dashboard is checked in the pull request preview"
+      "No screen, route or API exists (there is no sign-in yet): the gate is a PHP service that F1 to F4 will call; the screen Complete your profile for YA y is not built",
+      "No Skip for now check, no guided creation, no offline run of the gate on the device",
+      "Change-history label Cleared (question no longer shown) (TC-F0-04) waits for SRS-F0-14",
+      "progress.py --check, build, acronym and standard checks: see the pull request description"
     ],
     "next": [
-      "Owner: decide the offline approach (OI-F1-05) and whether F5 or the F0 questions and gate come first",
-      "Owner: confirm the UUID v5 namespace in the namespace constant of ProfileIds (SRS-F0-17 names none)",
-      "Build the F0 questions, validation, completeness and gate (SRS-F0-02, 03, 06) on feature/SRS-F0-02-questions-and-gate, or F5 first if the owner prefers",
-      "Add the front end to the compose file (Node 26, Vite 8, Inertia 3, Vue 3.5, TypeScript 5.9)",
-      "Docs pull request: ADR-003 records the own compose file; ERD-F0 finding 12 closed if the owner confirms it"
+      "Owner: review and merge this pull request; confirm the UUID v5 namespace and the offline approach (OI-F1-05)",
+      "Dependants rules (SRS-F0-07): 20 per YA, date of birth checks, age at YA end, removal; tests TC-F0-05 and 06",
+      "Copy forward to a new YA (SRS-F0-04) and serving profile facts with EV-03 (SRS-F0-15, TC-F0-32)",
+      "Profile screen and guided creation once the front end is in the compose file (SRS-F0-01, 05)",
+      "F5 basic account for a real identity, or the F1 tables for the filed lock, depending on the owner's order"
     ],
     "blockers": [
-      "Owner: offline approach (OI-F1-05) and the order of work (F5 first, or the F0 gate first)",
-      "Owner: the UUID v5 namespace, and the auth approach (Laravel Vue starter kit or our own)",
-      "F0 filed lock, history and admin support need the F1 tables (user_tax_years, tax_estimates) and the F5 identity"
+      "Owner: order of work (F5 first or more of F0), the offline approach, the UUID v5 namespace, the auth approach",
+      "Screens need Node, Vite, Inertia and Vue in the compose file (not added yet)",
+      "F0 lock, history and admin support need the F1 tables and the F5 identity"
     ]
   },
   "history": [
+    {
+      "date": "2026-12-08",
+      "ref": "this pull request",
+      "by": "Claude (AI agent) for the owner",
+      "what": "F0 questions, validation, completeness and the gate service (SRS-F0-02, SRS-F0-06; SRS-F0-03 in part), 14 tests"
+    },
     {
       "date": "2026-12-08",
       "ref": "this pull request (CHG-075)",
